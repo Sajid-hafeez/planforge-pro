@@ -48,18 +48,25 @@ Built from the ground up with **Electron, React, TypeScript, PDF.js, pdf-lib, HT
 ### Prerequisites
 - **Node.js** 20+ and **npm** 10+
 
-### 1. Install Dependencies
+### 1. Clone the Repository
+```bash
+git clone https://github.com/<your-username>/planforge-pro.git
+cd planforge-pro
+```
+*(Or click **Code → Download ZIP** on GitHub, extract it, and open a terminal inside the extracted folder.)*
+
+### 2. Install Dependencies
 ```bash
 npm install
 ```
 
-### 2. Run in Browser (Vite Dev Server)
+### 3. Run in Browser (Vite Dev Server)
 ```bash
 npm run dev
 ```
 Open `http://localhost:5173` in your browser.
 
-### 3. Run as Native Desktop App (Windows & Linux)
+### 4. Run as Native Desktop App (Windows & Linux)
 ```bash
 # Development mode with live reload
 npm run electron:dev
@@ -68,7 +75,7 @@ npm run electron:dev
 npm run electron:start
 ```
 
-### 4. Run Automated Unit Tests
+### 5. Run Automated Unit Tests
 ```bash
 npm test
 ```
