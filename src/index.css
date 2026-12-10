@@ -1,0 +1,254 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: 'Roboto';
+  src: url('/fonts/Roboto-Light.ttf') format('truetype');
+  font-weight: 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Roboto';
+  src: url('/fonts/Roboto-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Roboto';
+  src: url('/fonts/Roboto-Italic.ttf') format('truetype');
+  font-weight: 400;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'Roboto';
+  src: url('/fonts/Roboto-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Roboto';
+  src: url('/fonts/Roboto-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+}
+
+/* PlanForge Pro Dark & Light CAD Theme Palette */
+:root {
+  --pf-bg: #2E2E2E;              /* Panel & Toolbar Surface */
+  --pf-fg: #3E3E3E;              /* Elevated Control & Dropdown Surface */
+  --pf-canvas: #4E4E4E;          /* Document Viewport Canvas */
+  --pf-recessed: #000000;        /* Structural Borders & Dividers */
+  --pf-outline: #8A8A8A;         /* Input & Control Outlines */
+  --pf-sep-dark: #000000;        /* Primary Separator */
+  --pf-sep-light: #666666;       /* Highlight Separator */
+  --pf-text: #FFFFFF;            /* Primary Text & Icons */
+  --pf-text-secondary: #CCCCCC;  /* Secondary Text */
+  --pf-text-disabled: #999999;   /* Disabled Controls */
+  --pf-blue: #0083DB;            /* Accent Focus Blue */
+  --pf-blue-light: #00A4FF;      /* Light Accent Blue */
+  --pf-blue-dark: #10578D;       /* Deep Accent Blue */
+  --pf-blue-darkest: #04385D;    /* Darkest Accent Blue */
+  --pf-check-bg: #19679C;        /* Active Toggle Background */
+  --pf-menu-selected: #1F608C;   /* Selected Row / Hover Surface */
+  --pf-red: #C1282A;             /* Alert / Close Accent */
+  --pf-green: #ACCC4A;           /* Positive / Status Accent */
+  --pf-row-alt: #353535;         /* Alternating Table Row */
+}
+
+.theme-light {
+  --pf-bg: #EFEFEF;
+  --pf-fg: #FFFFFF;
+  --pf-canvas: #D6D6D6;
+  --pf-recessed: #CCCCCC;
+  --pf-outline: #8A8A8A;
+  --pf-sep-dark: #CCCCCC;
+  --pf-sep-light: #D6D6D6;
+  --pf-text: #000000;
+  --pf-text-secondary: #474747;
+  --pf-text-disabled: #999999;
+  --pf-blue: #0083DB;
+  --pf-blue-light: #C4E0F6;
+  --pf-blue-dark: #6EB5E5;
+  --pf-blue-darkest: #CBE6F8;
+  --pf-check-bg: #C4E0F6;
+  --pf-menu-selected: #6EB5E5;
+  --pf-red: #C1282A;
+  --pf-green: #ACCC4A;
+  --pf-row-alt: #F7F7F7;
+}
+
+* {
+  box-sizing: border-box;
+  user-select: none;
+}
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--pf-bg);
+  color: var(--pf-text);
+  font-family: 'Roboto', 'Segoe UI', Tahoma, sans-serif;
+  font-size: 12px;
+  line-height: 1.25;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Native CAD Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--pf-bg);
+  border-left: 1px solid var(--pf-recessed);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #5A5A5A;
+  border: 2px solid var(--pf-bg);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #8A8A8A;
+}
+
+::-webkit-scrollbar-corner {
+  background: var(--pf-bg);
+}
+
+/* CAD Tool Button States */
+.pf-tool-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--pf-text);
+  cursor: pointer;
+  padding: 0;
+  border-radius: 0px;
+}
+
+.pf-tool-btn:hover {
+  background-color: var(--pf-menu-selected);
+  border-color: var(--pf-blue);
+}
+
+.pf-tool-btn.active {
+  background-color: var(--pf-check-bg);
+  border-color: var(--pf-blue);
+}
+
+.pf-tool-btn:disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+/* CAD Input & Select Controls */
+.pf-input {
+  background-color: var(--pf-fg);
+  border: 1px solid var(--pf-outline);
+  color: var(--pf-text);
+  font-family: 'Roboto', sans-serif;
+  font-size: 12px;
+  height: 22px;
+  padding: 0 6px;
+  outline: none;
+  border-radius: 0;
+}
+
+.pf-input:focus {
+  border-color: var(--pf-blue);
+}
+
+.pf-select {
+  background-color: var(--pf-fg);
+  border: 1px solid var(--pf-outline);
+  color: var(--pf-text);
+  font-family: 'Roboto', sans-serif;
+  font-size: 12px;
+  height: 22px;
+  padding: 0 4px;
+  outline: none;
+  border-radius: 0;
+}
+
+.pf-select:focus {
+  border-color: var(--pf-blue);
+}
+
+.pf-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  background-color: var(--pf-fg);
+  border: 1px solid var(--pf-outline);
+  color: var(--pf-text);
+  font-family: 'Roboto', sans-serif;
+  font-size: 12px;
+  height: 24px;
+  padding: 0 8px;
+  cursor: pointer;
+  border-radius: 0;
+}
+
+.pf-btn:hover {
+  background-color: var(--pf-menu-selected);
+  border-color: var(--pf-blue);
+}
+
+.pf-btn.active,
+.pf-btn-primary {
+  background-color: var(--pf-check-bg);
+  border-color: var(--pf-blue);
+}
+
+/* Toolbar Separators */
+.pf-sep-v {
+  width: 1px;
+  height: 18px;
+  background-color: #000000;
+  border-right: 1px solid #4A4A4A;
+  margin: 0 3px;
+  flex-shrink: 0;
+}
+
+.pf-sep-h {
+  height: 1px;
+  width: 22px;
+  background-color: #000000;
+  border-bottom: 1px solid #4A4A4A;
+  margin: 3px auto;
+  flex-shrink: 0;
+}
+
+/* Toolbar Drag Grip Dots */
+.pf-grip-h {
+  width: 20px;
+  height: 5px;
+  background-image: radial-gradient(#8A8A8A 1px, transparent 1px);
+  background-size: 4px 4px;
+  margin: 2px auto;
+  opacity: 0.85;
+}
+
+.pf-grip-v {
+  width: 5px;
+  height: 18px;
+  background-image: radial-gradient(#8A8A8A 1px, transparent 1px);
+  background-size: 4px 4px;
+  margin: 0 2px;
+  opacity: 0.85;
+}
